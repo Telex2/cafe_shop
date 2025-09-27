@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sales Trends - Candlestick</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Phetsarath:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <style>
+        body {
+            font-family: "Phetsarath OT", sans-serif;
+            background: #f7f8fc;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        
+        .filters {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        select,
+        input,
+        button {
+            padding: 6px 10px;
+            margin: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        table,
+        th,
+        td {
+            border: 1px solid #ccc;
+        }
+        
+        th,
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+        
+        th {
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="https://img.freepik.com/vecteurs-libre/cafe-delicieux_24877-49164.jpg?semt=ais_hybrid&w=740&q=80" alt="logo">
+            <h2 style="font-family:Phetsarath-Bold ;">Barisma Café & Bar</h2>
+        </div>
+        <nav>
+            <a href="index.html">ໜ້າຫຼັກ</a>
+            <a href="sales.html">ລາຍການຂາຍ</a>
+
+            <a href="sales-trends.html">sales-trends</a>
+            <a href="sales-trends-candle.html">sales-trends-candle</a>
+            <a href="about.html">ກ່ຽວກັບ</a>
+        </nav>
+    </header>
+
+
+
+
+    <div class="container">
+        <h2>Sales Trends (Candlestick)</h2>
+
+        <div class="filters">
+            <label>ວັນທີ: <input type="date" id="dateFilter"></label>
+            <label>ເດືອນ: 
+        <select id="monthFilter">
+          <option value="">--ເລືອກ--</option>
+          <option value="1">ມັງກອນ</option>
+          <option value="2">ກຸມພາ</option>
+          <option value="3">ມີນາ</option>
+          <option value="4">ເມສາ</option>
+          <option value="5">ພຶດສະພາ</option>
+          <option value="6">ມິຖຸນາ</option>
+          <option value="7">ກໍລະກົດ</option>
+          <option value="8">ສິງຫາ</option>
+          <option value="9">ກັນຍາ</option>
+          <option value="10">ຕຸລາ</option>
+          <option value="11">ພະຈິກ</option>
+          <option value="12">ທັນວາ</option>
+        </select>
+      </label>
+            <label>ປີ: 
+        <select id="yearFilter">
+          <option value="">--ເລືອກ--</option>
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+        </select>
+      </label>
+            <button onclick="applyFilters()">ກວດດູ</button>
+            <button onclick="showAll()">ສະແດງທັງຫມົດ</button>
+        </div>
+
+        <div id="chart"></div>
+
+        <h3>ລາຍງານການຂາຍ</h3>
+        <table id="salesTable">
+            <thead>
+                <tr>
+                    <th>ວັນທີ</th>
+                    <th>ຈໍານວນຂາຍ</th>
+                    <th>ຍອດລວມ (kip)</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script>
+        // ตัวอย่างข้อมูล (คุณต้องเชื่อม DB จริง)
+        const rawData = [{
+            x: new Date(2025, 8, 1),
+            y: [40000, 45000, 38000, 42000],
+            qty: 15,
+            total: 42000
+        }, {
+            x: new Date(2025, 8, 2),
+            y: [42000, 48000, 39000, 46000],
+            qty: 20,
+            total: 46000
+        }, {
+            x: new Date(2025, 8, 3),
+            y: [46000, 49000, 43000, 47000],
+            qty: 18,
+            total: 47000
+        }, {
+            x: new Date(2025, 8, 4),
+            y: [47000, 50000, 44000, 48000],
+            qty: 22,
+            total: 48000
+        }, {
+            x: new Date(2025, 8, 5),
+            y: [48000, 52000, 45000, 51000],
+            qty: 25,
+            total: 51000
+        }];
+
+        let chartOptions = {
+            series: [{
+                data: rawData
+            }],
+            chart: {
+                type: 'candlestick',
+                height: 400
+            },
+            title: {
+                text: 'Sales Candlestick Trends',
+                align: 'left'
+            },
+            xaxis: {
+                type: 'datetime'
+            },
+            yaxis: {
+                tooltip: {
+                    enabled: true
+                }
+            }
+        };
+
+        let chart = new ApexCharts(document.querySelector("#chart"), chartOptions);
+        chart.render();
+
+        function renderTable(data) {
+            const tbody = document.querySelector("#salesTable tbody");
+            tbody.innerHTML = "";
+            data.forEach(item => {
+                const row = `
+          <tr>
+            <td>${item.x.toISOString().split("T")[0]}</td>
+            <td>${item.qty}</td>
+            <td>${item.total.toLocaleString()} ₭</td>
+          </tr>
+        `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function applyFilters() {
+            const date = document.getElementById("dateFilter").value;
+            const month = document.getElementById("monthFilter").value;
+            const year = document.getElementById("yearFilter").value;
+
+            let filtered = rawData;
+
+            if (year) filtered = filtered.filter(d => d.x.getFullYear() == year);
+            if (month) filtered = filtered.filter(d => d.x.getMonth() + 1 == month);
+            if (date) filtered = filtered.filter(d => d.x.toISOString().split("T")[0] === date);
+
+            chart.updateSeries([{
+                data: filtered
+            }]);
+            renderTable(filtered);
+        }
+
+        function showAll() {
+            chart.updateSeries([{
+                data: rawData
+            }]);
+            renderTable(rawData);
+        }
+
+        // Default load
+        renderTable(rawData);
+    </script>
+</body>
+
+</html>
+```
