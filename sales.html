@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+
+<html lang="lo">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ລາຍການຂາຍປະຈໍາມື້</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        header {
+            background: linear-gradient(135deg, #c94b4b, #4b3832);
+            /* ສີໂທນຮ້ານ cafe ອ່ອນ */
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 0 0 12px 12px;
+            /* ເຮັດໃຫ້ມີມິຕິ */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        header .logo h2 {
+            margin: 0;
+            font-family: "Phetsarath-Bold", sans-serif;
+        }
+        
+        header nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        header nav a:hover {
+            color: #ffd700;
+            /* ສີສະເຫຼີມສີຄວາມມິຕິ */
+        }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th,
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        /* ສີປຸ່ມສວັງງາມ */
+        
+        button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #fff;
+            margin: 0 2px;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            opacity: 0.8;
+        }
+        /* ປຸ່ມແກ້ໄຂ ສີຂຽວ */
+        
+        button.edit {
+            background-color: #4CAF50;
+        }
+        /* ປຸ່ມລົບ ສີເຄື່ອນໄດ້ງາມ */
+        
+        button.delete {
+            background-color: #f44336;
+        }
+        
+        .filter-container {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .dropdown {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            background: linear-gradient(145deg, #a8e6cf, #dcedc1);
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .dropdown:hover {
+            background: linear-gradient(145deg, #dcedc1, #a8e6cf);
+        }
+        
+        .btn-filter {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #56ab2f, #a8e063);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .btn-filter:hover {
+            opacity: 0.85;
+        }
+    </style>
+
+
+
+
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="https://img.freepik.com/vecteurs-libre/cafe-delicieux_24877-49164.jpg?semt=ais_hybrid&w=740&q=80" alt="logo">
+            <h2 style="font-family:Phetsarath-Bold ;">Barisma Café & Bar</h2>
+        </div>
+        <nav>
+            <a href="index.html">ໜ້າຫຼັກ</a>
+            <a href="sales.html">ລາຍການຂາຍ</a>
+
+            <a href="sales-trends.html">sales-trends</a>
+            <a href="sales-trends-candle.html">sales-trends-candle</a>
+            <a href="about.html">ກ່ຽວກັບ</a>
+        </nav>
+    </header>
+
+
+
+    <h2>ລາຍການຂາຍທັງໝົດ</h2>
+
+    <label>⬇️ຟັງຊັ່ນຫາລາຍການຂາຍ ເລືອກວັນທີ ຫຼື ເດືອນ ກ່ອນແລ້ວກົດ ສະແດງວັນທີນີ້ / ສະແດງເດືອນນີ້:⬇️ </label>
+
+
+    <div class="filter-container">
+        <label for="filter-date">ເລືອກວັນທີ:</label>
+        <select id="filter-date" class="dropdown">
+        <option value="">ວັນທີ</option>
+    </select>
+
+        <label for="filter-month">ເລືອກເດືອນ:</label>
+        <select id="filter-month" class="dropdown">
+        <option value="">ເດືອນ</option>
+    </select>
+
+        <button onclick="filterSalesByDate()" class="btn-filter">ສະແດງວັນທີນີ້</button>
+        <button onclick="filterSalesByMonth()" class="btn-filter">ສະແດງເດືອນນີ້</button>
+    </div>
+
+
+
+    <div class="filter-container">
+        <label>⬆️ຟັງຊັ່ນຄົ້ນຫາຈຳນວນຂາຍ ເລືອກວັນທີ ຫຼື ເດືອນ ກ່ອນ ແລ້ວກົດຄົ້ນຫາ: ➡️</label>
+
+        <button onclick="searchByDateMonth()" class="btn-filter">ຄົ້ນຫາ</button>
+    </div>
+
+
+
+
+
+
+
+
+
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>ວັນທີ</th>
+                <th>ລາຍການ</th>
+                <th>ຈໍານວນ</th>
+                <th>ລາຄາ</th>
+                <th>ລວມ</th>
+            </tr>
+        </thead>
+        <tbody id="sales-body"> </tbody>
+    </table>
+    <h3 id="total-sales">ຍອດຂາຍລວມ: 0 kip</h3>
+    <script src="sales.js"></script>
+
+
+
+
+
+</body>
+
+</html>
